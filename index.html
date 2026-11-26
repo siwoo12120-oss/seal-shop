@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="귀여운 물범 문구 쇼핑몰 물범샵">
+  <title>물범샵 | SEAL YOUR DAY</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">🦭 물범샵</a>
+    <div class="header-actions">
+      <button id="loginBtn">로그인</button>
+      <button id="signupBtn">회원가입</button>
+      <button id="myPageBtn" hidden>마이페이지</button>
+      <button id="logoutBtn" hidden>로그아웃</button>
+      <button id="cartBtn" class="cart-button">
+        🛒 장바구니 <span id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#home">HOME</a>
+  <a href="#products">SHOP</a>
+  <a href="#about">ABOUT</a>
+  <a href="#mypage">MY PAGE</a>
+</nav>
+
+<main>
+
+  <!-- 메인 배너 -->
+  <section class="hero" id="home">
+    <div class="slides">
+      <article class="slide slide1 active">
+        <div class="hero-text">
+          <span>WELCOME TO SEAL SHOP</span>
+          <h1>오늘도 물범과<br>포근한 하루 🦭</h1>
+          <p>귀여운 물범이 일상에 작은 행복을 선물해요.</p>
+          <a href="#products" class="main-btn">상품 구경하기</a>
+        </div>
+        <img src="./img/seal.svg" alt="물범 캐릭터" class="hero-seal">
+      </article>
+
+      <article class="slide slide2">
+        <div class="hero-text">
+          <span>DAILY DIARY</span>
+          <h1>하루하루를<br>귀엽게 기록해요</h1>
+          <p>물범과 함께하는 나만의 다이어리</p>
+          <a href="#products" class="main-btn">다이어리 보기</a>
+        </div>
+        <img src="./img/seal.svg" alt="다이어리 물범" class="hero-seal">
+      </article>
+
+      <article class="slide slide3">
+        <div class="hero-text">
+          <span>SEAL STATIONERY</span>
+          <h1>공부하는 시간도<br>귀엽게!</h1>
+          <p>대학생을 위한 특별한 문구 컬렉션</p>
+          <a href="#products" class="main-btn">문구 구경하기</a>
+        </div>
+        <img src="./img/seal.svg" alt="문구 물범" class="hero-seal">
+      </article>
+
+      <article class="slide slide4">
+        <div class="hero-text">
+          <span>HAPPY SEAL LIFE</span>
+          <h1>책상 위 작은 친구<br>물범 인형</h1>
+          <p>매일 보고 싶은 사랑스러운 물범</p>
+          <a href="#products" class="main-btn">인형 구경하기</a>
+        </div>
+        <img src="./img/seal.svg" alt="물범 인형" class="hero-seal">
+      </article>
+    </div>
+    <div class="slide-indicators" id="slideIndicators"></div>
+  </section>
+
+  <!-- 쇼핑몰 소개 -->
+  <section class="intro" id="about">
+    <p class="eyebrow">ABOUT SEAL SHOP</p>
+    <h2>작고 귀여운 물범의 문구점</h2>
+    <p>
+      공부하는 날에도, 쉬는 날에도<br>
+      물범과 함께라면 모든 순간이 특별해져요.
+    </p>
+  </section>
+
+  <!-- 상품 -->
+  <section class="products-section" id="products">
+    <div class="section-heading">
+      <p class="eyebrow">OUR COLLECTION</p>
+      <h2>물범의 작은 상점</h2>
+      <p>마음에 드는 물범 친구를 만나보세요.</p>
+    </div>
+
+    <div class="shop-tools">
+      <input type="search" id="searchInput"
+        placeholder="어떤 물범 상품을 찾으세요?"
+        aria-label="상품 검색">
+      <select id="categoryFilter" aria-label="상품 분류">
+        <option value="전체">전체 상품</option>
+        <option value="다이어리">다이어리</option>
+        <option value="필기구">필기구</option>
+        <option value="스티커">스티커</option>
+        <option value="데스크용품">데스크용품</option>
+        <option value="인형">인형</option>
+      </select>
+    </div>
+
+    <div class="category-list" id="categoryList">
+      <button class="category active" data-category="전체">전체</button>
+      <button class="category" data-category="다이어리">다이어리</button>
+      <button class="category" data-category="필기구">필기구</button>
+      <button class="category" data-category="스티커">스티커</button>
+      <button class="category" data-category="데스크용품">데스크용품</button>
+      <button class="category" data-category="인형">인형</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- 상품 상세 -->
+  <section class="detail-section" id="detailSection" hidden>
+    <div id="detailContent"></div>
+  </section>
+
+  <!-- 장바구니 -->
+  <section class="cart-section" id="cartSection">
+    <div class="section-heading">
+      <p class="eyebrow">MY SHOPPING</p>
+      <h2>나의 장바구니 🛒</h2>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-summary">
+      <span>총 상품 금액</span>
+      <strong id="cartTotal">0원</strong>
+      <button class="main-btn" id="checkoutBtn">주문하기</button>
+    </div>
+  </section>
+
+  <!-- 회원가입 / 로그인 -->
+  <section class="member-section" id="memberSection" hidden>
+    <div class="section-heading">
+      <p class="eyebrow">WELCOME TO SEAL SHOP</p>
+      <h2 id="memberTitle">회원가입</h2>
+    </div>
+
+    <form id="memberForm">
+      <label for="memberName">이름</label>
+      <input id="memberName" type="text" placeholder="이름" required>
+
+      <label for="memberEmail">아이디 (이메일)</label>
+      <input id="memberEmail" type="email"
+        placeholder="example@email.com" required>
+
+      <label for="memberPassword">비밀번호</label>
+      <input id="memberPassword" type="password"
+        placeholder="비밀번호 4자리 이상" minlength="4" required>
+
+      <button type="submit" class="main-btn" id="memberSubmit">
+        회원가입
+      </button>
+      <p id="memberMessage" role="status"></p>
+    </form>
+  </section>
+
+  <!-- 마이페이지 -->
+  <section class="mypage-section" id="mypage">
+    <div class="section-heading">
+      <p class="eyebrow">MY SEAL SHOP</p>
+      <h2>마이페이지</h2>
+    </div>
+
+    <div id="myInfo" class="my-info">
+      <p>로그인 후 나의 정보를 확인할 수 있어요.</p>
+    </div>
+
+    <div class="point-card">
+      <p>MY SEAL POINT</p>
+      <h3 id="myPoints">0 P</h3>
+      <p id="myGrade">회원 등급: 비회원</p>
+    </div>
+
+    <h3 class="sub-heading">나의 주문 내역</h3>
+    <div id="orderHistory"></div>
+  </section>
+
+  <!-- 주문 -->
+  <section class="checkout-section" id="checkoutSection" hidden>
+    <div class="section-heading">
+      <p class="eyebrow">ORDER</p>
+      <h2>주문 확인</h2>
+    </div>
+    <div id="checkoutSummary"></div>
+    <p class="demo-notice">
+      ※ 이 사이트는 과제용 체험 결제입니다.
+      실제 결제나 카드 정보 입력은 진행하지 않습니다.
+    </p>
+    <button id="confirmOrderBtn" class="main-btn">
+      체험 주문 완료하기
+    </button>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <a href="#" class="logo">🦭 물범샵</a>
+  <p>SEAL YOUR DAY, HAPPY YOUR LIFE.</p>
+  <p>본 사이트는 웹프로그래밍 수업용 쇼핑몰 프로젝트입니다.</p>
+  <p>© 2026 SEAL SHOP. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
